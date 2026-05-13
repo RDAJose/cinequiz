@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="CineQuiz, un juego visual de preguntas sobre cine.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CineQuiz">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>CineQuiz</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__content">
+      <span class="topbar__title">CineQuiz</span>
+      <div class="topbar__stats" aria-live="polite">
+        <span id="scoreLabel">0 pts</span>
+        <span id="questionLabel">0/10</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section id="startScreen" class="screen screen--active" aria-labelledby="startTitle">
+      <div class="hero-card">
+        <p class="eyebrow">Cine</p>
+        <h1 id="startTitle">CineQuiz</h1>
+        <p class="intro">Un juego visual de preguntas sobre cine</p>
+        <button id="startButton" class="primary-button" type="button">Empezar partida</button>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen" aria-labelledby="questionText">
+      <article class="quiz-card">
+        <div id="imageFrame" class="image-frame">
+          <img id="questionImage" src="" alt="">
+        </div>
+
+        <div class="question-content">
+          <div class="question-meta">
+            <span id="categoryLabel" class="category-pill">Cine</span>
+            <span id="progressLabel">Pregunta 1 de 10</span>
+          </div>
+          <h2 id="questionText">Pregunta</h2>
+          <div id="answersList" class="answers-list" role="list"></div>
+          <button id="nextButton" class="next-button" type="button" hidden>Siguiente</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="resultScreen" class="screen" aria-labelledby="resultTitle">
+      <div class="result-card">
+        <p class="eyebrow">Resumen final</p>
+        <h2 id="resultTitle">Resultado</h2>
+        <div class="result-grid" aria-live="polite">
+          <div>
+            <span id="correctCount">0</span>
+            <small>Aciertos</small>
+          </div>
+          <div>
+            <span id="wrongCount">0</span>
+            <small>Fallos</small>
+          </div>
+          <div>
+            <span id="finalScore">0</span>
+            <small>Puntos</small>
+          </div>
+          <div>
+            <span id="percentageScore">0%</span>
+            <small>Porcentaje</small>
+          </div>
+        </div>
+        <button id="restartButton" class="primary-button" type="button">Volver a jugar</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/preguntas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

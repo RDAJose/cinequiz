@@ -1,0 +1,13 @@
+﻿# Java / Maven
+backend-java/target/
+*.class
+
+# VS Code
+.vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

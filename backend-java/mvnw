@@ -1,0 +1,60 @@
+#!/bin/sh
+# ----------------------------------------------------------------------------
+# Maven Wrapper startup script for Unix-like shells.
+# ----------------------------------------------------------------------------
+
+BASEDIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+WRAPPER_PROPERTIES="$BASEDIR/.mvn/wrapper/maven-wrapper.properties"
+
+if [ ! -f "$WRAPPER_PROPERTIES" ]; then
+  echo "Maven Wrapper properties file not found: $WRAPPER_PROPERTIES" >&2
+  exit 1
+fi
+
+MAVEN_USER_HOME="${MAVEN_USER_HOME:-$HOME/.m2}"
+DISTRIBUTION_URL=$(sed -n 's/^distributionUrl=//p' "$WRAPPER_PROPERTIES" | head -n 1)
+
+if [ -z "$DISTRIBUTION_URL" ]; then
+  echo "distributionUrl not found in $WRAPPER_PROPERTIES" >&2
+  exit 1
+fi
+
+DISTRIBUTION_FILE=${DISTRIBUTION_URL##*/}
+DISTRIBUTION_NAME=${DISTRIBUTION_FILE%-bin.zip}
+DISTRIBUTION_DIR="$MAVEN_USER_HOME/wrapper/dists/${DISTRIBUTION_NAME}-bin"
+MAVEN_HOME=$(find "$DISTRIBUTION_DIR" -type f -path "*/$DISTRIBUTION_NAME/bin/mvn" 2>/dev/null | sed "s#/bin/mvn##" | head -n 1)
+
+if [ -z "$MAVEN_HOME" ]; then
+  DOWNLOAD_DIR="$DISTRIBUTION_DIR/download"
+  ZIP_PATH="$DOWNLOAD_DIR/$DISTRIBUTION_FILE"
+  mkdir -p "$DOWNLOAD_DIR"
+
+  if [ ! -f "$ZIP_PATH" ]; then
+    echo "Downloading Maven from $DISTRIBUTION_URL"
+    if command -v curl >/dev/null 2>&1; then
+      curl -fsSL "$DISTRIBUTION_URL" -o "$ZIP_PATH"
+    elif command -v wget >/dev/null 2>&1; then
+      wget -q "$DISTRIBUTION_URL" -O "$ZIP_PATH"
+    else
+      echo "curl or wget is required to download Maven" >&2
+      exit 1
+    fi
+  fi
+
+  echo "Extracting Maven to $DOWNLOAD_DIR"
+  if command -v unzip >/dev/null 2>&1; then
+    unzip -oq "$ZIP_PATH" -d "$DOWNLOAD_DIR"
+  else
+    echo "unzip is required to extract Maven" >&2
+    exit 1
+  fi
+
+  MAVEN_HOME=$(find "$DOWNLOAD_DIR" -type f -path "*/$DISTRIBUTION_NAME/bin/mvn" 2>/dev/null | sed "s#/bin/mvn##" | head -n 1)
+fi
+
+if [ -z "$MAVEN_HOME" ]; then
+  echo "Could not find Maven distribution $DISTRIBUTION_NAME" >&2
+  exit 1
+fi
+
+exec "$MAVEN_HOME/bin/mvn" "$@"
