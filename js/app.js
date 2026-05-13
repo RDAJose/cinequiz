@@ -1,6 +1,7 @@
 const API_URL = "http://localhost:8080/api/preguntas";
 const POINTS_PER_ANSWER = 10;
 const PLACEHOLDER_IMAGE = "img/placeholder.jpg";
+const LOCAL_HOSTNAMES = ["localhost", "127.0.0.1"];
 
 const startScreen = document.querySelector("#startScreen");
 const quizScreen = document.querySelector("#quizScreen");
@@ -93,6 +94,10 @@ function hasValidQuestions(questions) {
   return Array.isArray(questions) && questions.length > 0;
 }
 
+function isLocalMode() {
+  return LOCAL_HOSTNAMES.includes(window.location.hostname);
+}
+
 async function loadQuestionsFromJava() {
   const response = await fetch(API_URL);
 
@@ -110,6 +115,16 @@ async function loadQuestionsFromJava() {
 }
 
 async function prepareQuestions() {
+  const localQuestions = getLocalQuestions();
+
+  if (!isLocalMode()) {
+    console.log("Modo GitHub Pages: usando preguntas locales");
+    hideServerError();
+    return shuffleQuestions(localQuestions);
+  }
+
+  console.log("Modo local: intentando cargar preguntas desde backend Java");
+
   try {
     const javaQuestions = await loadQuestionsFromJava();
     hideServerError();
@@ -118,7 +133,6 @@ async function prepareQuestions() {
     console.warn(error);
     showServerError();
 
-    const localQuestions = getLocalQuestions();
     if (hasValidQuestions(localQuestions)) {
       return shuffleQuestions(localQuestions);
     }
